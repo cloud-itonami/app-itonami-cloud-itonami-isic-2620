@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeviceUnit } from './DeviceUnit.js';
+import type { Isic2620SchemeEntry } from './Isic2620SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AssemblyPhaseRecord {
+export namespace Isic2620Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationSeconds'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproval'
-    | 'phaseEndTimestamp'
-    | 'phaseName'
-    | 'phaseStartTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly trackedUnit: $SingleLinkAccessor<DeviceUnit>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2620SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace AssemblyPhaseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DurationSeconds'
-     */
-    readonly durationSeconds: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace AssemblyPhaseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproval'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproval: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseEndTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseEndTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseStartTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly phaseStartTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace AssemblyPhaseRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AssemblyPhaseRecord, AssemblyPhaseRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2620Receipt, Isic2620Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssemblyPhaseRecord.Props = keyof AssemblyPhaseRecord.Props,
-  > = $Osdk.Instance<AssemblyPhaseRecord, OPTIONS, K>;
+    K extends keyof Isic2620Receipt.Props = keyof Isic2620Receipt.Props,
+  > = $Osdk.Instance<Isic2620Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssemblyPhaseRecord.Props = keyof AssemblyPhaseRecord.Props,
+    K extends keyof Isic2620Receipt.Props = keyof Isic2620Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AssemblyPhaseRecord extends $ObjectTypeDefinition {
+export interface Isic2620Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AssemblyPhaseRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2620Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AssemblyPhaseRecord.ObjectSet;
-    props: AssemblyPhaseRecord.Props;
-    linksType: AssemblyPhaseRecord.Links;
-    strictProps: AssemblyPhaseRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AssemblyPhaseRecord';
-    description: 'A record tracking the progression of a device unit through the assembly pipeline phases.';
-    displayName: 'Assembly Phase Record';
+    objectSet: Isic2620Receipt.ObjectSet;
+    props: Isic2620Receipt.Props;
+    linksType: Isic2620Receipt.Links;
+    strictProps: Isic2620Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2620Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2620.';
+    displayName: 'ISIC-2620 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface AssemblyPhaseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedUnit: $ObjectMetadata.Link<DeviceUnit, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2620SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface AssemblyPhaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationSeconds'
-       */
-      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface AssemblyPhaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproval'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseEndTimestamp'
+       *   display name: 'ReceiptId'
        */
-      phaseEndTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseStartTimestamp'
+       *   display name: 'RootCid'
        */
-      phaseStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface AssemblyPhaseRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AssemblyPhaseRecord';
+    rid: 'ri.Isic2620Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AssemblyPhaseRecord = {
+export const Isic2620Receipt = {
   type: 'object',
-  apiName: 'AssemblyPhaseRecord',
+  apiName: 'Isic2620Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AssemblyPhaseRecord',
+    rid: 'ri.Isic2620Receipt',
   },
-} satisfies AssemblyPhaseRecord & { internalDoNotUseMetadata: { rid: string } } as AssemblyPhaseRecord;
+} satisfies Isic2620Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2620Receipt;

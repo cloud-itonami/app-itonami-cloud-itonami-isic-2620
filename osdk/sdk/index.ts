@@ -1,23 +1,16 @@
-export {
-  advanceAssemblyPhase,
-  initiateBurnInCycle,
-  issueDeclarationOfConformity,
-  recordDefectScreening,
-  registerDeviceUnit,
-  verifyComplianceRule,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AssemblyPhaseRecord,
-  BurnInCell,
-  ComplianceRule,
-  DeclarationOfConformity,
-  DefectScreeningRecord,
-  DeviceUnit,
+  RepositoryAnchor,
+  Isic2620ConceptNode,
+  Isic2620CrosswalkEdge,
+  Isic2620Receipt,
+  Isic2620SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
